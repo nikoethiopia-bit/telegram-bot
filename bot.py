@@ -14,11 +14,20 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     ]]
 
     await update.message.reply_text(
-        "Welcome! Tap below to open the app 👇",
+        "Welcome 👋 Tap below to open the app:",
         reply_markup=InlineKeyboardMarkup(keyboard)
     )
 
-app = Application.builder().token(TOKEN).build()
-app.add_handler(CommandHandler("start", start))
+def main():
+    if not TOKEN:
+        print("ERROR: BOT_TOKEN not found")
+        return
 
-app.run_polling()
+    app = Application.builder().token(TOKEN).build()
+    app.add_handler(CommandHandler("start", start))
+
+    print("Bot is running...")
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
